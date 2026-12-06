@@ -1,6 +1,6 @@
 # Enterprise Architecture Review and Guidance Assistant
 
-Submit a design and get a report that links each finding to the relevant standard or inventory record. Start with the [example design](data/design.json). It has two conflicting retention rules, a missing telemetry declaration, and an application with no owner. Use **Run review** to see how the report handles each case.
+Submit a design and get a report with citations to the standards and inventory records used in the review. Start with the [example design](data/design.json). It has two conflicting retention rules, a missing telemetry declaration, and an application with no owner. Use **Run review** to see how the report handles each case.
 
 FastAPI queues the review. Two read-only MCP tools load standards and application dependencies from local JSON files. LangGraph checks the declared controls and reconciles the design with the inventory. The React app polls for results, shows the source excerpts, and exports the report as JSON.
 
