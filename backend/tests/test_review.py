@@ -62,6 +62,13 @@ def test_duplicate_ids_are_rejected(design):
         Design.model_validate(data)
 
 
+def test_unknown_design_fields_are_rejected(design):
+    data = design.model_dump()
+    data['unexpected'] = True
+    with pytest.raises(ValidationError):
+        Design.model_validate(data)
+
+
 def test_validation_and_unknown_job():
     with TestClient(main.app) as client:
         assert client.post('/api/reviews', json={'title':'x'}).status_code == 422
