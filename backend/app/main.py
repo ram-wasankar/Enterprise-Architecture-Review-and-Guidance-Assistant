@@ -17,6 +17,7 @@ from app.synthesis import synthesize
 log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[2]
 MAX_JOBS = 200
+MAX_DESIGN_BYTES = 256_000
 
 
 @asynccontextmanager
@@ -41,7 +42,7 @@ async def limit_body(request: Request, call_next):
         total, chunks = 0, []
         async for chunk in request.stream():
             total += len(chunk)
-            if total > 256_000:
+            if total > MAX_DESIGN_BYTES:
                 return JSONResponse({"detail": "Design exceeds 256 KB"}, status_code=413)
             chunks.append(chunk)
         request._body = b"".join(chunks)
