@@ -56,7 +56,7 @@ def health():
 
 @app.get("/api/example")
 def example():
-    return json.loads((ROOT / "data" / "design.json").read_text())
+    return json.loads((ROOT / "data" / "design.json").read_text(encoding="utf-8"))
 
 
 async def execute(job_id: str, design: Design):
