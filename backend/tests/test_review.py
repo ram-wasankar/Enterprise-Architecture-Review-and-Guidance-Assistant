@@ -69,6 +69,14 @@ def test_unknown_design_fields_are_rejected(design):
         Design.model_validate(data)
 
 
+def test_duplicate_snapshot_ids_are_rejected():
+    snapshot = load_snapshot()
+    data = snapshot.model_dump()
+    data['standards'].append(data['standards'][0])
+    with pytest.raises(ValidationError):
+        type(snapshot).model_validate(data)
+
+
 def test_validation_and_unknown_job():
     with TestClient(main.app) as client:
         assert client.post('/api/reviews', json={'title':'x'}).status_code == 422
