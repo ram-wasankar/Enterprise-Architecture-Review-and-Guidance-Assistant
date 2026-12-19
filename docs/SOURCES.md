@@ -48,4 +48,4 @@ Accepted lifecycle values: `active`, `phase-out`, `retired`. Missing ownership i
 
 ## Design
 
-`data/design.json` is a complete example. Each component has an ID, name, kind, dependency IDs, and a string-valued controls dictionary. The API rejects duplicate component IDs and unknown top-level fields. A missing control creates a question for the reviewer; it is never inferred from the prose overview.
+[`data/design.json`](../data/design.json) is a complete example. The bundled [standards](../data/standards.json) and [inventory](../data/leanix.json) provide the evidence for that design. Each component has an ID, name, kind, dependency IDs, and a string-valued controls dictionary. The API rejects duplicate component IDs and unknown top-level fields. A missing control creates a question for the reviewer; it is never inferred from the prose overview.
