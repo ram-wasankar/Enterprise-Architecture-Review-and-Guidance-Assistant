@@ -48,4 +48,4 @@ There is no durable queue, resume checkpoint, login, tenant isolation, or distri
 | GET | `/api/reviews/{id}` | State, error, or completed report |
 | DELETE | `/api/reviews/{id}` | Cancel active work; idempotent for terminal jobs |
 
-A 404 can mean an unknown, evicted, or pre-restart job. A 429 means the bounded queue is full. A 422 describes invalid submission fields. FastAPI's `/docs` documents schemas.
+A 404 can mean an unknown, evicted, or pre-restart job. A submission body exceeding 256,000 bytes receives a 413. A 422 describes invalid submission fields. A 429 means the bounded queue is full. FastAPI's `/docs` documents schemas.
