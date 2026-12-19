@@ -11,7 +11,9 @@ from app.models import Snapshot
 async def read_evidence() -> Snapshot:
     # Spawn a fixed server, never a command supplied by the design or the browser.
     async with asyncio.timeout(30):
-        async with stdio_client(StdioServerParameters(command=sys.executable, args=["-m", "app.mcp_server"])) as (read, write):
+        async with stdio_client(
+            StdioServerParameters(command=sys.executable, args=["-m", "app.mcp_server"])
+        ) as (read, write):
             async with ClientSession(read, write) as session:
                 await session.initialize()
 
