@@ -2,6 +2,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
   const response = await fetch(path, {
     ...init,
     headers: { "Content-Type": "application/json", ...init.headers },
+    // A caller-provided signal controls cancellation in place of the default timeout.
     signal: init.signal ?? AbortSignal.timeout(12000),
   });
   if (!response.ok) {
