@@ -29,6 +29,8 @@ docker run --rm -p 127.0.0.1:8000:8000 architecture-review
 
 ## Use your own data
 
+Export the settings below before starting the API. For the direct `uvicorn` command, you can also copy [`.env.example`](.env.example) to `.env`, fill in the settings you need, and add `--env-file .env`.
+
 The checked-in standards and inventory are fictional. Convert your LeanIX export to the [documented schema](docs/SOURCES.md), then set `REVIEW_DATA_DIR` to the absolute path of the folder containing `standards.json` and `leanix.json`. Restart after changing the files and keep them stable while reviews run.
 
 The default review runs without a model key. Set `REVIEW_MODEL_URL`, `REVIEW_MODEL`, and `REVIEW_MODEL_KEY` to send the computed report and source excerpts to a compatible chat-completions endpoint for an optional explanation. The review still returns the computed report if that endpoint fails.
