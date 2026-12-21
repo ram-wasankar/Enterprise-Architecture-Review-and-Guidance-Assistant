@@ -28,6 +28,8 @@ The compiled `StateGraph` checks controls, reconciles dependencies, and builds a
 
 Dependency checks compare each component with the inventory: omitted source dependencies, unresolved design references, absent inventory applications, ownership, and lifecycle. Findings about absence have no invented citation; the UI labels their origin as the design or absence in the loaded inventory. Inventory citations carry the export timestamp and a JSON pointer. Standard citations carry the supplied excerpt and revision.
 
+The report uses `changes_required` when any finding is a conflict, violation, or dependency issue, and `needs_evidence` when the findings are all evidence gaps. With no findings, it returns `checks_passed`.
+
 The optional model receives the computed report, cannot mutate findings, and must return known citation IDs. This constrains references, not semantic correctness. Failure preserves the deterministic review and adds an explicit trace entry.
 
 ## Execution and limits
