@@ -28,7 +28,10 @@ def read_standards() -> dict:
 def read_inventory() -> dict:
     """Read the normalized LeanIX export with its export timestamp."""
     snapshot = load_snapshot()
-    return {"inventory": [i.model_dump() for i in snapshot.inventory], "exported_at": snapshot.exported_at}
+    return {
+        "inventory": [i.model_dump() for i in snapshot.inventory],
+        "exported_at": snapshot.exported_at,
+    }
 
 
 if __name__ == "__main__":
