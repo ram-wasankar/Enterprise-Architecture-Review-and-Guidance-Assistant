@@ -93,7 +93,10 @@ async def create_review(design: Design):
     if sum(j.status in {"queued", "running"} for j in app.state.jobs.values()) >= 12:
         raise HTTPException(429, "Review queue is full. Try again shortly.")
     while len(app.state.jobs) >= MAX_JOBS:
-        oldest = next((key for key, j in app.state.jobs.items() if j.status not in {"queued", "running"}), None)
+        oldest = next(
+            (key for key, j in app.state.jobs.items() if j.status not in {"queued", "running"}),
+            None,
+        )
         if oldest is None:
             raise HTTPException(429, "Review queue is full")
         del app.state.jobs[oldest]
