@@ -23,7 +23,7 @@ All files under `data/` are fictional. The intentional retention conflict is a t
 ]
 ```
 
-`kinds` matches component kinds exactly; `*` applies to all kinds. Control values are compared case-insensitively after trimming outer whitespace. This version supports equality requirements. Convert richer policy statements into explicit, reviewable controls before importing. There is no implicit draft precedence or exception hierarchy: contradictory values are raised for human resolution.
+`kinds` matches component kinds exactly, and `*` applies to all kinds. Use consistent casing for `expected` values across standards for the same control because the conflict check compares those values before case folding. When the standards agree, the design value is matched case-insensitively after trimming outer whitespace. This version supports equality requirements. Convert richer policy statements into explicit, reviewable controls before importing. There is no implicit draft precedence or exception hierarchy: contradictory values are raised for human resolution.
 
 ## Inventory
 
