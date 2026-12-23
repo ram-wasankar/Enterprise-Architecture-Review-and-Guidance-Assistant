@@ -2,6 +2,8 @@
 
 Run `pytest -q`, `npm --prefix frontend test`, and `npm --prefix frontend run build` from the repository root after installation.
 
+With the API running locally, `curl -fsS http://127.0.0.1:8000/api/health` should return a JSON object with `"status":"ok"`. Run the example review to check that the API can load both evidence sources.
+
 | Scenario | Expected behavior | Automated coverage |
 | --- | --- | --- |
 | Two applicable retention rules disagree | Conflict retains both source IDs; no silent winner | Backend graph + React acceptance |
