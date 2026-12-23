@@ -18,7 +18,7 @@ npm --prefix frontend run build
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000>. FastAPI serves the built frontend and the API. The API reference is at `/docs`. For frontend development, run `npm run dev` from the repository root to start the API on port 8000 and Vite on port 3000. To use another Python environment, set `REVIEW_PYTHON` before starting the development server.
+Open <http://127.0.0.1:8000>. FastAPI serves the built frontend and the API. The API reference is at `/docs`. For frontend development, run `npm run dev` from the repository root and open <http://127.0.0.1:3000>. Vite proxies `/api` to FastAPI on port 8000. Set `PORT` to choose a different Vite port or `REVIEW_PYTHON` to select another Python executable.
 
 ### Docker
 
