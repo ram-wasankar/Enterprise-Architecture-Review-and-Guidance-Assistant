@@ -19,7 +19,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
               )
               .join("; ") || message;
     } catch {
-      /* Keep the status when a proxy returns HTML. */
+      // Keep the HTTP status when the error body is unreadable or has an unexpected shape.
     }
     throw new Error(message);
   }
