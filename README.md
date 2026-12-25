@@ -27,6 +27,8 @@ docker build -t architecture-review .
 docker run --rm -p 127.0.0.1:8000:8000 architecture-review
 ```
 
+Open <http://127.0.0.1:8000> while the container is running. The port mapping binds the service to the host's loopback interface.
+
 ## Use your own data
 
 Export the settings below before starting the API. For the direct `uvicorn` command, you can also copy [`.env.example`](.env.example) to `.env`, fill in the settings you need, and add `--env-file .env`.
