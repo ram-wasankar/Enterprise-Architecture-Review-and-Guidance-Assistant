@@ -44,7 +44,7 @@ Map your LeanIX export's stable application IDs, ownership, lifecycle, and relat
 }
 ```
 
-Accepted lifecycle values: `active`, `phase-out`, `retired`. Missing ownership is represented by `null`. Dependencies are directional: application A depends on the IDs in A's dependencies array. Duplicate IDs within a source are rejected rather than silently merged; design component IDs must match inventory IDs for reconciliation. Export freshness is displayed, not automatically judged.
+Accepted lifecycle values: `active`, `phase-out`, `retired`. Include the `owner` key for every application and set it to `null` when ownership is unknown. Dependencies are directional: application A depends on the IDs in A's dependencies array. Duplicate IDs within a source are rejected rather than silently merged; design component IDs must match inventory IDs for reconciliation. Export freshness is displayed, not automatically judged.
 
 ## Design
 
