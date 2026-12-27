@@ -49,7 +49,18 @@ async def test_empty_standards_never_means_approved(design):
 
 
 async def test_clean_declarations_pass_loaded_checks():
-    design = Design(title='Identity service', description='An identity service with all required controls declared.', components=[{'id':'identity-service','name':'Identity','kind':'service','controls':{'authentication':'oidc','telemetry':'opentelemetry'}}])
+    design = Design(
+        title='Identity service',
+        description='An identity service with all required controls declared.',
+        components=[
+            {
+                'id': 'identity-service',
+                'name': 'Identity',
+                'kind': 'service',
+                'controls': {'authentication': 'oidc', 'telemetry': 'opentelemetry'},
+            },
+        ],
+    )
     report = (await review_graph.ainvoke({'design':design,'snapshot':load_snapshot()}))['report']
     assert report.verdict == 'checks_passed'
     assert report.checked_controls == 2 and report.findings == []
