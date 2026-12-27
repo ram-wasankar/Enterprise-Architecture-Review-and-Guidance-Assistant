@@ -20,6 +20,13 @@ With the API running locally, `curl -fsS http://127.0.0.1:8000/api/health` shoul
 | MCP boundary | Real subprocess reads sources; only read tools exposed | Backend integration |
 | Optional model unavailable | Retain computed report and expose trace note | Backend job lifecycle |
 
-Manual browser check: run the example, inspect the retention conflict, open a citation, filter the findings, then open the evidence register. Export the report as JSON and verify that the cited source IDs appear in its citation list. Resize the viewport to check narrow layouts. Native dialog behavior, actual screen-reader announcements, and hosted-provider output need environment-specific checks; jsdom does not replace those.
+## Manual browser checks
+
+1. Run the example review and inspect the retention conflict.
+2. Open a citation, filter the findings, then open the evidence register.
+3. Export the report as JSON and check that the cited source IDs appear in its citation list.
+4. Resize the viewport to check the narrow layout.
+
+Native dialog behavior, actual screen-reader announcements, and hosted-provider output need environment-specific checks; jsdom does not replace those.
 
 No model quality or production performance benchmark is claimed here. The fixtures are small and intentional, so the suite tests behavior rather than pretending to measure real-world architecture judgment.
