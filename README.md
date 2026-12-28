@@ -27,7 +27,7 @@ docker build -t architecture-review .
 docker run --rm -p 127.0.0.1:8000:8000 architecture-review
 ```
 
-Open <http://127.0.0.1:8000> while the container is running. The port mapping binds the service to the host's loopback interface.
+Open <http://127.0.0.1:8000> while the container is running. The port mapping binds the service to the host's loopback interface. The image includes the built frontend and the example evidence files, so the demo runs without mounting a data directory.
 
 ## Use your own data
 
