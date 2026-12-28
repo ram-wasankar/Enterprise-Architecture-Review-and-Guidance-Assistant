@@ -15,7 +15,11 @@ server = FastMCP("architecture-evidence")
 def load_snapshot() -> Snapshot:
     standards = json.loads((DATA / "standards.json").read_text())
     leanix = json.loads((DATA / "leanix.json").read_text())
-    return Snapshot(standards=standards, inventory=leanix["applications"], exported_at=leanix["exported_at"])
+    return Snapshot(
+        standards=standards,
+        inventory=leanix["applications"],
+        exported_at=leanix["exported_at"],
+    )
 
 
 @server.tool(annotations={"readOnlyHint": True, "destructiveHint": False})
