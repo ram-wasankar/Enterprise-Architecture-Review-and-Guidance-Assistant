@@ -10,9 +10,9 @@ Requires Python 3.11+ and Node.js 22+. From the repository root:
 
 ```sh
 python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.lock
-pip install --no-deps -e .
+. .venv/bin/activate
+python -m pip install -r requirements.lock
+python -m pip install --no-deps -e .
 npm --prefix frontend ci
 npm --prefix frontend run build
 uvicorn app.main:app --host 127.0.0.1 --port 8000
