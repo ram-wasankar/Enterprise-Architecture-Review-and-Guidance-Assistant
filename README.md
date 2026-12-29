@@ -18,7 +18,7 @@ npm --prefix frontend run build
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open <http://127.0.0.1:8000>. FastAPI serves the built frontend and the API. The API reference is at `/docs`.
+Open <http://127.0.0.1:8000>. FastAPI serves the built frontend and the API. The API reference is at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
 ### Frontend development
 
