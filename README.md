@@ -41,7 +41,11 @@ The checked-in standards and inventory are fictional. Convert your LeanIX export
 
 The default review runs without a model key. Set `REVIEW_MODEL_URL`, `REVIEW_MODEL`, and `REVIEW_MODEL_KEY` to send the computed report and source excerpts to a compatible chat-completions endpoint for an optional explanation. The review still returns the computed report if that endpoint fails.
 
-The checks compare declared values in the design with the loaded rules. Verify the underlying implementation separately before treating a passing report as evidence of compliance. Run one API worker. Jobs are stored in memory and disappear on restart. For shared use, put the service behind an authenticated gateway.
+The checks compare declared values in the design with the loaded rules. Verify the underlying implementation separately before treating a passing report as evidence of compliance.
+
+### Running a shared service
+
+Run one API worker because each worker keeps its own jobs in memory. Restarting the service clears those jobs. For shared use, put the service behind an authenticated gateway.
 
 ## Checks
 
