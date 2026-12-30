@@ -22,7 +22,14 @@ Open <http://127.0.0.1:8000>. FastAPI serves the built frontend and the API. The
 
 ### Frontend development
 
-Keep FastAPI running on port 8000. In a second terminal, activate the same virtual environment and run `npm run dev` from the repository root and open <http://127.0.0.1:3000>. Vite proxies `/api` to FastAPI on port 8000. Set `PORT` to choose a different Vite port or `REVIEW_PYTHON` to select another Python executable.
+Keep FastAPI running on port 8000. In a second terminal, run these commands from the repository root:
+
+```sh
+. .venv/bin/activate
+npm run dev
+```
+
+Open <http://127.0.0.1:3000>. Vite proxies `/api` to FastAPI on port 8000. Set `PORT` to choose a different Vite port or `REVIEW_PYTHON` to select another Python executable.
 
 ### Docker
 
