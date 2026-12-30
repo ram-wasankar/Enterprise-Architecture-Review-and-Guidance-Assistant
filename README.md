@@ -56,6 +56,8 @@ Run one API worker because each worker keeps its own jobs in memory. Restarting 
 
 ## Checks
 
+After installing the Python and frontend dependencies, run these commands from the repository root with `.venv` active. If Uvicorn is still running, use a second terminal.
+
 ```sh
 pytest -q
 npm --prefix frontend test
