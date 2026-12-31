@@ -33,6 +33,8 @@ Open <http://127.0.0.1:3000>. Vite proxies `/api` to FastAPI on port 8000. Set `
 
 ### Docker
 
+If the local Uvicorn server is still running, stop it first. Both examples use host port 8000.
+
 ```sh
 docker build -t architecture-review .
 docker run --rm -p 127.0.0.1:8000:8000 architecture-review
