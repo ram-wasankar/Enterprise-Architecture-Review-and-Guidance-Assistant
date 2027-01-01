@@ -10,6 +10,7 @@ from app.models import Snapshot
 
 async def read_evidence() -> Snapshot:
     # Spawn a fixed server, never a command supplied by the design or the browser.
+    # Server startup and both evidence reads share one deadline.
     async with asyncio.timeout(30):
         async with stdio_client(
             StdioServerParameters(command=sys.executable, args=["-m", "app.mcp_server"])
