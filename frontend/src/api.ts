@@ -15,6 +15,7 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
           : body.detail
               ?.map(
                 (e: { loc: string[]; msg: string }) =>
+                  // Drop the FastAPI request location (e.g. body) from the field path.
                   `${e.loc.slice(1).join(".")}: ${e.msg}`,
               )
               .join("; ") || message;
